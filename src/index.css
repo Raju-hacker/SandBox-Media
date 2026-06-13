@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --animate-spin-slow: spin 16s linear infinite;
+
+  /* "Elegant Dark" Color Palette (Slate Mapping) */
+  --color-slate-950: #0a0a0a;        /* Main dark body ground */
+  --color-slate-900: #0f0f0f;        /* Aside flow panel / footer control dock context */
+  --color-slate-905: #141414;        /* Primary container card layout */
+  --color-slate-850: #1a1a1a;        /* Inner frames and secondary containers */
+  --color-slate-800: rgba(255, 255, 255, 0.05); /* Highly subtle elegant borders (equal to border-white/5) */
+  --color-slate-755: rgba(255, 255, 255, 0.09); /* Highlight grid bounds */
+  --color-slate-700: rgba(255, 255, 255, 0.12); /* Interactive border lines */
+  --color-slate-650: #6b7280;        /* Supporting micro icon hues */
+  --color-slate-600: #9ca3af;        /* Secondary typography text body */
+  --color-slate-550: #9ca3af;        
+  --color-slate-500: #9ca3af;        
+  --color-slate-450: #d1d5db;        
+  --color-slate-400: #e5e7eb;        /* High-contrast labels */
+  --color-slate-350: #f3f4f6;        
+  --color-slate-300: #f9fafb;        /* Standard text descriptions */
+  --color-slate-200: #ffffff;        /* Main high contrast titles */
+  --color-slate-100: #ffffff;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom Visual Utilities */
+.animate-spin-slow {
+  animation: spin 16s linear infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Light mode overrides for high-contrast accessibility */
+.light {
+  --color-slate-950: #ffffff;
+  --color-slate-900: #f1f5f9;
+  --color-slate-905: #f8fafc;
+  --color-slate-800: #e2e8f0;
+  --color-slate-700: #cbd5e1;
+  --color-slate-650: #94a3b8;
+  --color-slate-600: #64748b;
+  --color-slate-550: #475569;
+  --color-slate-555: #475569;
+  --color-slate-500: #475569;
+  --color-slate-450: #334155;
+  --color-slate-400: #1e293b;
+  --color-slate-350: #0f172a;
+  --color-slate-300: #0f172a;
+  --color-slate-250: #0f172a;
+  --color-slate-200: #020617;
+  --color-slate-100: #020617;
+  --color-white: #020617;
+  --color-slate-955: #ffffff;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.2);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.4);
+}
+
